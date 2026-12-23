@@ -1,0 +1,33 @@
+@model List<Producto>
+@{
+    ViewData["Title"] = "Administrar Menú";
+}
+
+<h1>Administrar Menú</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Nombre</td>
+                <td>@p.Precio.ToString("C")</td>
+                <td>@(p.Activo ? "Activo" : "Inactivo")</td>
+                <td>
+                    <form asp-action="CambiarEstado" method="post">
+                        <input type="hidden" name="id" value="@p.Id" />
+                        <button type="submit">@(p.Activo ? "Desactivar" : "Activar")</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
