@@ -1,0 +1,16 @@
+@model List<Producto>
+@{
+    ViewData["Title"] = "Menú del Día";
+}
+
+<h1>Menú del Día</h1>
+
+<ul>
+    @foreach (var p in Model)
+    {
+        <li>
+            <span>@p.Nombre</span>
+            <span>@p.Precio.ToString("C")</span>
+        </li>
+    }
+</ul>
